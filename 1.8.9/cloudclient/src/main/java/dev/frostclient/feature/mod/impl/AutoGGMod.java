@@ -55,8 +55,6 @@ public class AutoGGMod extends Mod {
         Frost.INSTANCE.settingManager.addSetting(new Setting("Send Message", this, true));
         Frost.INSTANCE.settingManager.addSetting(new Setting("Message", this, "gg", "gg", 2));
         Frost.INSTANCE.settingManager.addSetting(new Setting("Auto Respawn", this, true));
-        // Appended after the original three so configs saved by 1.5.0 still line up
-        // (ConfigLoader matches settings by position, not by name).
         Frost.INSTANCE.settingManager.addSetting(new Setting("Send On", this, "Game End", 0, new String[]{"Game End", "Death", "Both"}));
         Frost.INSTANCE.settingManager.addSetting(new Setting("Delay (Seconds)", this, 5, 1));
     }

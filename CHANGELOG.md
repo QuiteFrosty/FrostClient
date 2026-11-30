@@ -8,6 +8,10 @@
 - New **Delay** setting: how long to wait before sending, 1 second by default.
 - Sends once per game, even though each summary has several matching lines. Players typing "Winner:" in chat won't set it off either.
 
+### Fixed
+- **Settings now load more reliably.** They used to be matched by their position in a list, so adding or reordering a mod in an update could apply your settings to the wrong mod, or crash on launch. They're now matched by name. Configs saved by older versions still load.
+- AutoGG's custom message (and any other text box setting) is now saved between restarts. Before, it went back to "gg" every launch.
+
 ## 1.5.0 (1.8.9)
 
 ### New
