@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.5.1 (1.8.9)
+
+### Changed
+- **AutoGG now says gg when a minigame ends** on Hypixel and similar servers, not only when you die. It watches for the end-of-game summary ("1st Killer -", "Winner:", "Winning Team -" and so on).
+- New **Send On** setting: Game End (the default), Death, or Both.
+- New **Delay** setting: how long to wait before sending, 1 second by default.
+- Sends once per game, even though each summary has several matching lines. Players typing "Winner:" in chat won't set it off either.
+
 ## 1.5.0 (1.8.9)
 
 ### New
