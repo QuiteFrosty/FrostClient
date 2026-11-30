@@ -37,7 +37,7 @@ public class Frost {
 
     public static final String modID = "frostclient";
     public static final String modName = "Frost";
-    public static final String modVersion = "1.5.0 [1.8.9]";
+    public static final String modVersion = "1.5.1 [1.8.9]";
 
     public Minecraft mc = Minecraft.getMinecraft();
 
