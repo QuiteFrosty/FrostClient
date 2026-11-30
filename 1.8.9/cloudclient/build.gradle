@@ -23,7 +23,7 @@ compileJava {
     options.encoding = 'UTF-8'
 }
 
-version = "1.0"
+version = "1.5.0"
 group = "dev.frostclient"
 archivesBaseName = "frostclient"
 

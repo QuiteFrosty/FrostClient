@@ -10,18 +10,16 @@ import dev.frostclient.feature.mod.Mod;
 import dev.frostclient.feature.mod.Type;
 import dev.frostclient.feature.setting.Setting;
 import net.minecraft.util.ChatComponentText;
+import net.minecraft.util.ScreenShotHelper;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import net.minecraftforge.fml.common.gameevent.InputEvent;
 import org.lwjgl.input.Keyboard;
-import org.lwjgl.opengl.GL11;
 
 import java.awt.Toolkit;
-import java.awt.datatransfer.Clipboard;
 import java.awt.datatransfer.DataFlavor;
 import java.awt.datatransfer.Transferable;
 import java.awt.datatransfer.UnsupportedFlavorException;
 import java.awt.image.BufferedImage;
-import java.nio.ByteBuffer;
 
 public class ScreenshotMod extends Mod {
 
@@ -43,22 +41,13 @@ public class ScreenshotMod extends Mod {
     }
 
     private void copyScreenshotToClipboard() {
-        int width = Frost.INSTANCE.mc.displayWidth;
-        int height = Frost.INSTANCE.mc.displayHeight;
-
-        ByteBuffer buffer = ByteBuffer.allocateDirect(width * height * 4);
-        GL11.glReadPixels(0, 0, width, height, GL11.GL_RGBA, GL11.GL_UNSIGNED_BYTE, buffer);
-
-        final BufferedImage image = new BufferedImage(width, height, BufferedImage.TYPE_INT_ARGB);
-        for (int y = 0; y < height; y++) {
-            for (int x = 0; x < width; x++) {
-                int i = (x + (height - y - 1) * width) * 4;
-                int r = buffer.get(i) & 0xFF;
-                int g = buffer.get(i + 1) & 0xFF;
-                int b = buffer.get(i + 2) & 0xFF;
-                image.setRGB(x, y, (0xFF << 24) | (r << 16) | (g << 8) | b);
-            }
-        }
+        // Same capture path vanilla's F2 uses, so it reads the game framebuffer
+        // rather than whatever GL buffer happens to be bound during a key event.
+        final BufferedImage image = ScreenShotHelper.createScreenshot(
+                Frost.INSTANCE.mc.displayWidth,
+                Frost.INSTANCE.mc.displayHeight,
+                Frost.INSTANCE.mc.getFramebuffer()
+        );
 
         Transferable transferable = new Transferable() {
             @Override
@@ -80,11 +69,16 @@ public class ScreenshotMod extends Mod {
             }
         };
 
-        Clipboard clipboard = Toolkit.getDefaultToolkit().getSystemClipboard();
-        clipboard.setContents(transferable, null);
+        String message;
+        try {
+            Toolkit.getDefaultToolkit().getSystemClipboard().setContents(transferable, null);
+            message = "Screenshot copied to clipboard!";
+        } catch (IllegalStateException ex) {
+            message = "Couldn't copy screenshot: clipboard is busy, try again.";
+        }
 
         if (Frost.INSTANCE.mc.thePlayer != null) {
-            Frost.INSTANCE.mc.thePlayer.addChatMessage(new ChatComponentText("Screenshot copied to clipboard!"));
+            Frost.INSTANCE.mc.thePlayer.addChatMessage(new ChatComponentText(message));
         }
     }
 
