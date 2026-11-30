@@ -42,6 +42,8 @@ public class AutoGGMod extends Mod {
 
         if (Frost.INSTANCE.settingManager.getSettingByModAndName("AutoGG", "Auto Respawn").isCheckToggled()) {
             Frost.INSTANCE.mc.thePlayer.respawnPlayer();
+            // Mirror vanilla's Respawn button, which also closes the death screen.
+            e.gui = null;
         }
     }
 }
