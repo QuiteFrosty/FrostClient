@@ -365,7 +365,7 @@ public class GlyphPageFontRenderer {
 
                 currentPage = getCurrentGlyphPage();
 
-                width += currentPage.getWidth(character) - 8;
+                width += (int) (currentPage.getWidth(character) - 8);
             }
         }
 
@@ -420,7 +420,7 @@ public class GlyphPageFontRenderer {
 
                 currentPage = getCurrentGlyphPage();
 
-                width += (currentPage.getWidth(character) - 8) / 2;
+                width += (int) ((currentPage.getWidth(character) - 8) / 2);
             }
 
             if (i > width) {
