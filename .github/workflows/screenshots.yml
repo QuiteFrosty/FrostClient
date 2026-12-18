@@ -42,18 +42,18 @@ jobs:
           echo "MC=$MC" >> "$GITHUB_ENV"
           mkdir -p "$MC/mods" shots
           cp $(ls 1.8.9/cloudclient/build/libs/frostclient-*.jar | grep -v sources) "$MC/mods/"
-          printf 'guiScale:3\npauseOnLostFocus:false\nfullscreen:false\nrenderDistance:6\n' > "$MC/options.txt"
+          printf 'guiScale:2\npauseOnLostFocus:false\nfullscreen:false\nrenderDistance:6\n' > "$MC/options.txt"
           # Pre-enable a few HUD mods so the in-game shot shows the HUD (positions in scaled GUI units).
           mkdir -p "$MC/frostclient"
           cat > "$MC/frostclient/config.json" <<'JSON'
           {"modConfigList":[
             {"name":"FPS","toggled":true,"positions":[5,5],"size":1},
-            {"name":"CPS","toggled":true,"positions":[5,22],"size":1},
-            {"name":"Ping","toggled":true,"positions":[5,39],"size":1},
-            {"name":"Coordinates","toggled":true,"positions":[5,56],"size":1},
-            {"name":"Direction","toggled":true,"positions":[5,73],"size":1},
-            {"name":"ToggleSprint","toggled":true,"positions":[5,90],"size":1},
-            {"name":"Keystrokes","toggled":true,"positions":[355,5],"size":1}
+            {"name":"CPS","toggled":true,"positions":[5,27],"size":1},
+            {"name":"Ping","toggled":true,"positions":[5,49],"size":1},
+            {"name":"Coordinates","toggled":true,"positions":[5,71],"size":1},
+            {"name":"Direction","toggled":true,"positions":[220,5],"size":1},
+            {"name":"ToggleSprint","toggled":true,"positions":[5,137],"size":1},
+            {"name":"Keystrokes","toggled":true,"positions":[565,5],"size":1}
           ],"optionsConfigList":[],"darkMode":true,"snapping":true}
           JSON
           portablemc --main-dir "$MC" start forge::1.8.9-11.15.1.2318-1.8.9 --dry
@@ -74,10 +74,10 @@ jobs:
           [ -n "$WID" ] && xdotool windowfocus "$WID" || true
           shot 01-title 25
 
-          # GUI scale 3 -> 426x240 scaled units; pixel = scaled * 3
-          click 639 390; shot 02-select-world      # Singleplayer
-          click 876 594; shot 03-create-world      # Create New World
-          click 399 666                            # Create New World (confirm)
+          # GUI scale 2 -> 640x360 scaled units; pixel = scaled * 2
+          click 640 380; shot 02-select-world      # Singleplayer
+          click 798 636; shot 03-create-world      # Create New World
+          click 490 684                            # Create New World (confirm)
           wait_for "joined the game" 120 || true
           sleep 30
           # Hold keys briefly: the game polls key state, so an instant tap is missed.
@@ -86,7 +86,7 @@ jobs:
           shot 04-ingame 8
 
           press Shift_R; shot 05-hud-editor         # ModMenu keybind opens the HUD editor
-          click 639 372; shot 06-mod-menu           # centre button opens the mod menu
+          click 640 368; shot 06-mod-menu           # centre button opens the mod menu
 
       - name: Collect logs
         if: always()
