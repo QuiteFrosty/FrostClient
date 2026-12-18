@@ -1,0 +1,49 @@
+name: Bug report / crash
+description: Something broken, a crash, or a mod not working as expected
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting! A log makes a fix far more likely, so please attach one.
+  - type: input
+    id: version
+    attributes:
+      label: FrostClient version
+      description: Shown on the title screen and in the window title.
+      placeholder: "1.5.1"
+    validations:
+      required: true
+  - type: dropdown
+    id: mc
+    attributes:
+      label: Minecraft version
+      options:
+        - "1.8.9"
+        - "1.7.10"
+        - "1.12.2"
+    validations:
+      required: true
+  - type: input
+    id: launcher
+    attributes:
+      label: Launcher and Forge version
+      placeholder: "Prism Launcher, Forge 11.15.1.2318"
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect, and what happened instead?
+    validations:
+      required: true
+  - type: textarea
+    id: mods
+    attributes:
+      label: Other mods installed
+      description: List any other mods in your mods folder (or "none"). Conflicts are a common cause.
+  - type: textarea
+    id: log
+    attributes:
+      label: Log or crash report
+      description: Paste `logs/latest.log` or the file from `crash-reports/`, or drag it in.
+      render: text

@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Download FrostClient
+    url: https://modrinth.com/mod/frost
+    about: Get the latest release on Modrinth.
+  - name: Report a security vulnerability
+    url: https://github.com/QuiteFrosty/FrostClient/security/advisories/new
+    about: Please report security issues privately, not as a public issue.

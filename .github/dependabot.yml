@@ -1,0 +1,10 @@
+version: 2
+updates:
+  # Keeps workflow actions current so GitHub doesn't start rejecting deprecated versions.
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    target-branch: "develop"
+    schedule:
+      interval: "monthly"
+    commit-message:
+      prefix: "ci"
