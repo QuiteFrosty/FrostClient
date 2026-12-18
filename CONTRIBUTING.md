@@ -37,7 +37,7 @@ Releases are automatic:
 2. Add a `## X.Y.Z (1.8.9)` section at the top of [CHANGELOG.md](CHANGELOG.md).
 3. Merge into `develop`.
 
-The **Release FrostClient** workflow then builds the jar, tags `vX.Y.Z`, and publishes a GitHub Release with the jar attached and that changelog section as the notes. A version with a suffix, like `1.6.0-beta.1`, is published as a pre-release. To release an **older** commit, first create the release on GitHub (**Releases → Draft a new release**, new tag `vX.Y.Z` targeting that commit; the notes can be left empty). Then run **Actions → Release FrostClient → Run workflow** with that tag, and it attaches the jar and fills in empty notes. GitHub won't let the workflow create tags on older commits itself, because their workflow files differ from today's.
+The **Release FrostClient** workflow then builds the jar, tags `vX.Y.Z`, and publishes a GitHub Release with the jar attached and that changelog section as the notes. A version with a suffix, like `1.6.0-beta.1`, is published as a pre-release. To release an **older** commit, push its tag yourself first (`git tag vX.Y.Z <commit>` and `git push origin vX.Y.Z`), then run **Actions → Release FrostClient → Run workflow** with that tag. GitHub won't let the workflow create tags on older commits itself, because their workflow files differ from today's. Releases are immutable, so don't publish one by hand without its jar: no file can be attached once it's published.
 
 ## License
 
