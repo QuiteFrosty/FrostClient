@@ -6,7 +6,10 @@ name: Release FrostClient
 # `version` in 1.8.9/cloudclient/build.gradle and add a "## X.Y.Z" CHANGELOG section.
 # Versions with a suffix (1.6.0-beta.1) are published as pre-releases.
 #
-# "Run workflow" can also release an older commit (e.g. to backfill a past version).
+# "Run workflow" re-runs this for any commit or tag. If a release for that version already
+# exists without its jar (e.g. you created it on GitHub to backfill an older version, since
+# this workflow can't tag commits whose workflow files differ from today's), it builds the
+# jar and attaches it, filling in the title and notes if they're empty.
 on:
   push:
     branches: [develop]
@@ -49,15 +52,21 @@ jobs:
           echo "version=$version" >> "$GITHUB_OUTPUT"
           echo "tag=v$version" >> "$GITHUB_OUTPUT"
           echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
-          if gh release view "v$version" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
-            echo "Release v$version already exists, nothing to do."
-            echo "exists=true" >> "$GITHUB_OUTPUT"
+          # mode: create (no release yet), complete (release exists but has no jar,
+          # e.g. made by hand on GitHub), or skip (already released with its jar).
+          if assets=$(gh release view "v$version" --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets[].name' 2>/dev/null); then
+            if echo "$assets" | grep -qx "frostclient-$version.jar"; then
+              echo "Release v$version already has its jar, nothing to do."
+              echo "mode=skip" >> "$GITHUB_OUTPUT"
+            else
+              echo "mode=complete" >> "$GITHUB_OUTPUT"
+            fi
           else
-            echo "exists=false" >> "$GITHUB_OUTPUT"
+            echo "mode=create" >> "$GITHUB_OUTPUT"
           fi
 
       - name: Set up JDK 8
-        if: steps.v.outputs.exists == 'false'
+        if: steps.v.outputs.mode != 'skip'
         uses: actions/setup-java@v6
         with:
           java-version: "8"
@@ -66,7 +75,7 @@ jobs:
           cache-dependency-path: 1.8.9/cloudclient/*.gradle*
 
       - name: Build 1.8.9
-        if: steps.v.outputs.exists == 'false'
+        if: steps.v.outputs.mode != 'skip'
         working-directory: 1.8.9/cloudclient
         run: |
           chmod +x gradlew
@@ -78,7 +87,7 @@ jobs:
           exit 1
 
       - name: Write release notes
-        if: steps.v.outputs.exists == 'false'
+        if: steps.v.outputs.mode != 'skip'
         env:
           VERSION: ${{ steps.v.outputs.version }}
         run: |
@@ -101,7 +110,7 @@ jobs:
           cat notes.md
 
       - name: Publish release
-        if: steps.v.outputs.exists == 'false'
+        if: steps.v.outputs.mode != 'skip'
         env:
           GH_TOKEN: ${{ github.token }}
           VERSION: ${{ steps.v.outputs.version }}
@@ -109,6 +118,7 @@ jobs:
           SHA: ${{ steps.v.outputs.sha }}
           FORCE_PRERELEASE: ${{ inputs.prerelease }}
           BACKFILL_REF: ${{ inputs.ref }}
+          MODE: ${{ steps.v.outputs.mode }}
         run: |
           jar="1.8.9/cloudclient/build/libs/frostclient-$VERSION.jar"
           if [ ! -f "$jar" ]; then
@@ -120,6 +130,23 @@ jobs:
           [ "$FORCE_PRERELEASE" = "true" ] && flags="--prerelease"
           # A manual run for an older commit is a backfill: don't steal "Latest" from newer releases.
           [ -n "$BACKFILL_REF" ] && flags="$flags --latest=false"
+
+          if [ "$MODE" = "complete" ]; then
+            # The release already exists (e.g. created on GitHub): attach the jar, and
+            # fill in the title/notes only if they were left empty.
+            gh release upload "$TAG" "$jar" --clobber --repo "$GITHUB_REPOSITORY"
+            body=$(gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json body --jq .body)
+            if [ -z "$body" ]; then
+              gh release edit "$TAG" --repo "$GITHUB_REPOSITORY" --title "FrostClient $VERSION" --notes-file notes.md $flags
+            elif [ -n "$flags" ]; then
+              gh release edit "$TAG" --repo "$GITHUB_REPOSITORY" $flags
+            fi
+            exit 0
+          fi
+
+          # Note: GitHub won't let this workflow's token create a tag on a commit whose
+          # .github/workflows differ from the current ones (older commits). For those,
+          # create the release on GitHub first and re-run this to attach the jar.
           gh release create "$TAG" "$jar" \
             --repo "$GITHUB_REPOSITORY" \
             --target "$SHA" \
