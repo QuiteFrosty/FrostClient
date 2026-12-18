@@ -49,8 +49,11 @@ See the [CHANGELOG](CHANGELOG.md) for what's new, and the [ROADMAP](ROADMAP.md) 
 
 ## Screenshots
 
-### HUD Editor
-![FrostClient HUD editor](screenshots/HudEditor.png)
+| Title screen | In-game HUD |
+| --- | --- |
+| ![FrostClient title screen](screenshots/title-screen.png) | ![FrostClient in-game HUD with FPS, CPS, ping, coordinates, compass and keystrokes](screenshots/in-game-hud.png) |
+| **Mod menu** | **HUD editor** |
+| ![FrostClient mod menu](screenshots/mod-menu.png) | ![FrostClient HUD editor](screenshots/hud-editor.png) |
 
 ## Version status
 

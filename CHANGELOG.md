@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased (1.8.9)
+
+### Fixed
+- The title screen, HUD editor and mod menu now show the **Frost snowflake logo**. They still showed CloudClient's cloud.
+- The **mod menu no longer gets cut off** at larger GUI scales or on smaller windows (for example GUI scale Auto at 854×480 or 1080p). It now shrinks just enough to fit on screen.
+
 ## 1.5.1 (1.8.9)
 
 ### Changed
