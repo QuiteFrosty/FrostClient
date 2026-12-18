@@ -6,10 +6,10 @@ name: Release FrostClient
 # `version` in 1.8.9/cloudclient/build.gradle and add a "## X.Y.Z" CHANGELOG section.
 # Versions with a suffix (1.6.0-beta.1) are published as pre-releases.
 #
-# "Run workflow" re-runs this for any commit or tag. If a release for that version already
-# exists without its jar (e.g. you created it on GitHub to backfill an older version, since
-# this workflow can't tag commits whose workflow files differ from today's), it builds the
-# jar and attaches it, filling in the title and notes if they're empty.
+# "Run workflow" re-runs this for any commit or tag. GitHub won't let this workflow create a
+# tag on a commit whose workflow files differ from today's, so to backfill an older version,
+# push its tag yourself first and run this with that tag. Releases here are immutable: once
+# published, no jar can be attached, so the jar is always uploaded as the release is created.
 on:
   push:
     branches: [develop]
