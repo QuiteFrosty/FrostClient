@@ -6,60 +6,60 @@
 [  ..  ] Loading assets 1.8[  ..  ] Loaded 734 assets 1.8[  OK  ] Loaded and verified 734 assets 1.8
 [  ..  ] Loading JVM (major version 8)[  OK  ] Loaded JVM (1.8.0_514)
 [  ..  ] Launching...[  OK  ] Launched
-[17:23:58] [main] [INFO] Loading tweak class name net.minecraftforge.fml.common.launcher.FMLTweaker
-[17:23:58] [main] [INFO] Using primary tweak class name net.minecraftforge.fml.common.launcher.FMLTweaker
-[17:23:58] [main] [INFO] Calling tweak class net.minecraftforge.fml.common.launcher.FMLTweaker
-[17:23:58] [main] [INFO] Forge Mod Loader version 11.15.1.2318 for Minecraft 1.8.9 loading
-[17:23:58] [main] [INFO] Java is OpenJDK 64-Bit Server VM, version 1.8.0_514, running on Linux:amd64:7.0.0-1024-azure, installed at /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/8.0.514-1/x64/jre
-[17:23:58] [main] [INFO] Loading tweaker org.spongepowered.asm.launch.MixinTweaker from frostclient-1.5.1.jar
-[17:23:58] [main] [INFO] Loading tweak class name net.minecraftforge.fml.common.launcher.FMLInjectionAndSortingTweaker
-[17:23:58] [main] [INFO] Loading tweak class name org.spongepowered.asm.launch.MixinTweaker
-[17:23:58] [main] [INFO] SpongePowered MIXIN Subsystem Version=0.7.11 Source=file:/home/runner/work/_temp/mc/mods/frostclient-1.5.1.jar Service=LaunchWrapper Env=CLIENT
-[17:23:58] [main] [INFO] Loading tweak class name net.minecraftforge.fml.common.launcher.FMLDeobfTweaker
-[17:23:58] [main] [INFO] Calling tweak class net.minecraftforge.fml.common.launcher.FMLInjectionAndSortingTweaker
-[17:23:58] [main] [INFO] Calling tweak class net.minecraftforge.fml.common.launcher.FMLInjectionAndSortingTweaker
-[17:23:58] [main] [INFO] Calling tweak class net.minecraftforge.fml.relauncher.CoreModManager$FMLPluginWrapper
-[17:23:58] [main] [DEBUG] Injecting coremod FMLCorePlugin {net.minecraftforge.fml.relauncher.FMLCorePlugin} class transformers
-[17:23:58] [main] [TRACE] Registering transformer net.minecraftforge.fml.common.asm.transformers.BlamingTransformer
-[17:23:58] [main] [TRACE] Registering transformer net.minecraftforge.fml.common.asm.transformers.SideTransformer
-[17:23:58] [main] [TRACE] Registering transformer net.minecraftforge.fml.common.asm.transformers.EventSubscriptionTransformer
-[17:23:58] [main] [TRACE] Registering transformer net.minecraftforge.fml.common.asm.transformers.EventSubscriberTransformer
-[17:23:58] [main] [DEBUG] Injection complete
-[17:23:58] [main] [DEBUG] Running coremod plugin for FMLCorePlugin {net.minecraftforge.fml.relauncher.FMLCorePlugin}
-[17:23:58] [main] [DEBUG] Running coremod plugin FMLCorePlugin
-[17:23:59] [main] [DEBUG] Read 825 binary patches
-[17:23:59] [main] [DEBUG] Loading deobfuscation resource /deobfuscation_data-1.8.9.lzma with 27891 records
-[17:24:00] [main] [INFO] Found valid fingerprint for Minecraft. Certificate fingerprint cd99959656f753dc28d863b46769f7f8fbaefcfc
-[17:24:00] [main] [ERROR] FML appears to be missing any signature data. This is not a good thing
-[17:24:00] [main] [DEBUG] Coremod plugin class FMLCorePlugin run successfully
-[17:24:00] [main] [INFO] Calling tweak class net.minecraftforge.fml.relauncher.CoreModManager$FMLPluginWrapper
-[17:24:00] [main] [DEBUG] Injecting coremod FMLForgePlugin {net.minecraftforge.classloading.FMLForgePlugin} class transformers
-[17:24:00] [main] [DEBUG] Injection complete
-[17:24:00] [main] [DEBUG] Running coremod plugin for FMLForgePlugin {net.minecraftforge.classloading.FMLForgePlugin}
-[17:24:00] [main] [DEBUG] Running coremod plugin FMLForgePlugin
-[17:24:00] [main] [DEBUG] Coremod plugin class FMLForgePlugin run successfully
-[17:24:00] [main] [INFO] Calling tweak class org.spongepowered.asm.launch.MixinTweaker
-[17:24:00] [main] [INFO] Compatibility level set to JAVA_8
-[17:24:00] [main] [INFO] Initialised Mixin FML Remapper Adapter with net.minecraftforge.fml.common.asm.transformers.deobf.FMLDeobfuscatingRemapper@2c95ac9e
-[17:24:00] [main] [INFO] Calling tweak class net.minecraftforge.fml.common.launcher.FMLDeobfTweaker
-[17:24:00] [main] [DEBUG] Loaded 165 rules from AccessTransformer config file forge_at.cfg
-[17:24:00] [main] [DEBUG] Validating minecraft
-[17:24:00] [main] [INFO] Loading tweak class name net.minecraftforge.fml.common.launcher.TerminalTweaker
-[17:24:00] [main] [INFO] Loading tweak class name org.spongepowered.asm.mixin.EnvironmentStateTweaker
-[17:24:00] [main] [INFO] Calling tweak class net.minecraftforge.fml.common.launcher.TerminalTweaker
-[17:24:00] [main] [INFO] Calling tweak class org.spongepowered.asm.mixin.EnvironmentStateTweaker
-[17:24:00] [main] [INFO] Launching wrapped minecraft {net.minecraft.client.main.Main}
-[17:24:01] [Client thread] [INFO] Setting user: Frosty
-[17:24:03] [Client thread] [INFO] LWJGL Version: 2.9.4
-[17:24:06] [Client thread] [INFO] Could not load splash.properties, will create a default one
-[17:24:06] [Client thread] [INFO] [net.minecraftforge.fml.client.SplashProgress:start:246]: ---- Minecraft Crash Report ----
+[17:28:29] [main] [INFO] Loading tweak class name net.minecraftforge.fml.common.launcher.FMLTweaker
+[17:28:29] [main] [INFO] Using primary tweak class name net.minecraftforge.fml.common.launcher.FMLTweaker
+[17:28:29] [main] [INFO] Calling tweak class net.minecraftforge.fml.common.launcher.FMLTweaker
+[17:28:29] [main] [INFO] Forge Mod Loader version 11.15.1.2318 for Minecraft 1.8.9 loading
+[17:28:29] [main] [INFO] Java is OpenJDK 64-Bit Server VM, version 1.8.0_514, running on Linux:amd64:7.0.0-1021-aws, installed at /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/8.0.514-1/x64/jre
+[17:28:29] [main] [INFO] Loading tweaker org.spongepowered.asm.launch.MixinTweaker from frostclient-1.5.1.jar
+[17:28:29] [main] [INFO] Loading tweak class name net.minecraftforge.fml.common.launcher.FMLInjectionAndSortingTweaker
+[17:28:29] [main] [INFO] Loading tweak class name org.spongepowered.asm.launch.MixinTweaker
+[17:28:29] [main] [INFO] SpongePowered MIXIN Subsystem Version=0.7.11 Source=file:/home/runner/work/_temp/mc/mods/frostclient-1.5.1.jar Service=LaunchWrapper Env=CLIENT
+[17:28:29] [main] [INFO] Loading tweak class name net.minecraftforge.fml.common.launcher.FMLDeobfTweaker
+[17:28:29] [main] [INFO] Calling tweak class net.minecraftforge.fml.common.launcher.FMLInjectionAndSortingTweaker
+[17:28:29] [main] [INFO] Calling tweak class net.minecraftforge.fml.common.launcher.FMLInjectionAndSortingTweaker
+[17:28:29] [main] [INFO] Calling tweak class net.minecraftforge.fml.relauncher.CoreModManager$FMLPluginWrapper
+[17:28:29] [main] [DEBUG] Injecting coremod FMLCorePlugin {net.minecraftforge.fml.relauncher.FMLCorePlugin} class transformers
+[17:28:29] [main] [TRACE] Registering transformer net.minecraftforge.fml.common.asm.transformers.BlamingTransformer
+[17:28:29] [main] [TRACE] Registering transformer net.minecraftforge.fml.common.asm.transformers.SideTransformer
+[17:28:29] [main] [TRACE] Registering transformer net.minecraftforge.fml.common.asm.transformers.EventSubscriptionTransformer
+[17:28:29] [main] [TRACE] Registering transformer net.minecraftforge.fml.common.asm.transformers.EventSubscriberTransformer
+[17:28:29] [main] [DEBUG] Injection complete
+[17:28:29] [main] [DEBUG] Running coremod plugin for FMLCorePlugin {net.minecraftforge.fml.relauncher.FMLCorePlugin}
+[17:28:29] [main] [DEBUG] Running coremod plugin FMLCorePlugin
+[17:28:29] [main] [DEBUG] Read 825 binary patches
+[17:28:29] [main] [DEBUG] Loading deobfuscation resource /deobfuscation_data-1.8.9.lzma with 27891 records
+[17:28:30] [main] [INFO] Found valid fingerprint for Minecraft. Certificate fingerprint cd99959656f753dc28d863b46769f7f8fbaefcfc
+[17:28:30] [main] [ERROR] FML appears to be missing any signature data. This is not a good thing
+[17:28:30] [main] [DEBUG] Coremod plugin class FMLCorePlugin run successfully
+[17:28:30] [main] [INFO] Calling tweak class net.minecraftforge.fml.relauncher.CoreModManager$FMLPluginWrapper
+[17:28:30] [main] [DEBUG] Injecting coremod FMLForgePlugin {net.minecraftforge.classloading.FMLForgePlugin} class transformers
+[17:28:30] [main] [DEBUG] Injection complete
+[17:28:30] [main] [DEBUG] Running coremod plugin for FMLForgePlugin {net.minecraftforge.classloading.FMLForgePlugin}
+[17:28:30] [main] [DEBUG] Running coremod plugin FMLForgePlugin
+[17:28:30] [main] [DEBUG] Coremod plugin class FMLForgePlugin run successfully
+[17:28:30] [main] [INFO] Calling tweak class org.spongepowered.asm.launch.MixinTweaker
+[17:28:30] [main] [INFO] Compatibility level set to JAVA_8
+[17:28:30] [main] [INFO] Initialised Mixin FML Remapper Adapter with net.minecraftforge.fml.common.asm.transformers.deobf.FMLDeobfuscatingRemapper@2c95ac9e
+[17:28:30] [main] [INFO] Calling tweak class net.minecraftforge.fml.common.launcher.FMLDeobfTweaker
+[17:28:30] [main] [DEBUG] Loaded 165 rules from AccessTransformer config file forge_at.cfg
+[17:28:30] [main] [DEBUG] Validating minecraft
+[17:28:30] [main] [INFO] Loading tweak class name net.minecraftforge.fml.common.launcher.TerminalTweaker
+[17:28:30] [main] [INFO] Loading tweak class name org.spongepowered.asm.mixin.EnvironmentStateTweaker
+[17:28:30] [main] [INFO] Calling tweak class net.minecraftforge.fml.common.launcher.TerminalTweaker
+[17:28:30] [main] [INFO] Calling tweak class org.spongepowered.asm.mixin.EnvironmentStateTweaker
+[17:28:30] [main] [INFO] Launching wrapped minecraft {net.minecraft.client.main.Main}
+[17:28:31] [Client thread] [INFO] Setting user: Frosty
+[17:28:32] [Client thread] [INFO] LWJGL Version: 2.9.4
+[17:28:40] [Client thread] [INFO] Could not load splash.properties, will create a default one
+[17:28:40] [Client thread] [INFO] [net.minecraftforge.fml.client.SplashProgress:start:246]: ---- Minecraft Crash Report ----
 
 WARNING: coremods are present:
 Contact their authors BEFORE contacting forge
 
-// You're mean.
+// Who set us up the TNT?
 
-Time: 12/18/26 5:24 PM
+Time: 12/18/26 5:28 PM
 Description: Loading screen debug info
 
 This is just a prompt for computer specs to be printed. THIS IS NOT A ERROR
@@ -71,38 +71,38 @@ A detailed walkthrough of the error, its code path and all known details is as f
 -- System Details --
 Details:
 	Minecraft Version: 1.8.9
-	Operating System: Linux (amd64) version 7.0.0-1024-azure
+	Operating System: Linux (amd64) version 7.0.0-1021-aws
 	Java Version: 1.8.0_514, Temurin
 	Java VM Version: OpenJDK 64-Bit Server VM (mixed mode), Temurin
-	Memory: 580888080 bytes (553 MB) / 731906048 bytes (698 MB) up to 3724541952 bytes (3552 MB)
+	Memory: 393144968 bytes (374 MB) / 728760320 bytes (695 MB) up to 3659530240 bytes (3490 MB)
 	JVM Flags: 0 total; 
 	IntCache: cache: 0, tcache: 0, allocated: 0, tallocated: 0
 	FML: 
 	Loaded coremods (and transformers): 
 	GL info: ' Vendor: 'Mesa' Version: '4.6 (Compatibility Profile) Mesa 26.2.4-1ubuntu1~26.04.1' Renderer: 'llvmpipe (LLVM 22.1.2, 256 bits)'
-[17:24:06] [Client thread] [INFO] MinecraftForge v11.15.1.2318 Initialized
-[17:24:06] [Client thread] [INFO] Replaced 229 ore recipies
-[17:24:06] [Client thread] [INFO] Found 0 mods from the command line. Injecting into mod discoverer
-[17:24:06] [Client thread] [INFO] Searching /home/runner/work/_temp/mc/mods for mods
-[17:24:07] [Client thread] [INFO] Forge Mod Loader has identified 4 mods to load
-[17:24:08] [Client thread] [INFO] Attempting connection with missing mods [mcp, FML, Forge, frostclient] at CLIENT
-[17:24:08] [Client thread] [INFO] Attempting connection with missing mods [mcp, FML, Forge, frostclient] at SERVER
-[17:24:08] [Client thread] [INFO] Reloading ResourceManager: Default, FMLFileResourcePack:Forge Mod Loader, FMLFileResourcePack:Minecraft Forge, FMLFileResourcePack:Frost Client
-[17:24:08] [Client thread] [INFO] Processing ObjectHolder annotations
-[17:24:08] [Client thread] [INFO] Found 384 ObjectHolder annotations
-[17:24:08] [Client thread] [INFO] Identifying ItemStackHolder annotations
-[17:24:08] [Client thread] [INFO] Found 0 ItemStackHolder annotations
-[17:24:08] [Client thread] [INFO] Configured a dormant chunk cache size of 0
-[17:24:08] [Forge Version Check] [INFO] [Forge] Starting version check at http://files.minecraftforge.net/maven/net/minecraftforge/forge/promotions_slim.json
-[17:24:08] [Client thread] [INFO] Applying holder lookups
-[17:24:08] [Client thread] [INFO] Holder lookups applied
-[17:24:08] [Client thread] [INFO] Injecting itemstacks
-[17:24:08] [Client thread] [INFO] Itemstack injection complete
-[17:24:08] [Client thread] [INFO] [tv.twitch.StandardCoreAPI:<init>:16]: If on Windows, make sure to provide all of the necessary dll's as specified in the twitchsdk README. Also, make sure to set the PATH environment variable to point to the directory containing the dll's.
-[17:24:08] [Client thread] [ERROR] Couldn't initialize twitch stream
-[17:24:08] [Sound Library Loader] [INFO] Starting up SoundSystem...
-[17:24:09] [Thread-7] [INFO] Initializing LWJGL OpenAL
-[17:24:09] [Thread-7] [INFO] (The LWJGL binding of OpenAL.  For more information, see http://www.lwjgl.org)
+[17:28:40] [Client thread] [INFO] MinecraftForge v11.15.1.2318 Initialized
+[17:28:40] [Client thread] [INFO] Replaced 229 ore recipies
+[17:28:40] [Client thread] [INFO] Found 0 mods from the command line. Injecting into mod discoverer
+[17:28:40] [Client thread] [INFO] Searching /home/runner/work/_temp/mc/mods for mods
+[17:28:41] [Client thread] [INFO] Forge Mod Loader has identified 4 mods to load
+[17:28:41] [Client thread] [INFO] Attempting connection with missing mods [mcp, FML, Forge, frostclient] at CLIENT
+[17:28:41] [Client thread] [INFO] Attempting connection with missing mods [mcp, FML, Forge, frostclient] at SERVER
+[17:28:42] [Client thread] [INFO] Reloading ResourceManager: Default, FMLFileResourcePack:Forge Mod Loader, FMLFileResourcePack:Minecraft Forge, FMLFileResourcePack:Frost Client
+[17:28:42] [Client thread] [INFO] Processing ObjectHolder annotations
+[17:28:42] [Client thread] [INFO] Found 384 ObjectHolder annotations
+[17:28:42] [Client thread] [INFO] Identifying ItemStackHolder annotations
+[17:28:42] [Client thread] [INFO] Found 0 ItemStackHolder annotations
+[17:28:42] [Client thread] [INFO] Configured a dormant chunk cache size of 0
+[17:28:42] [Client thread] [INFO] Applying holder lookups
+[17:28:42] [Forge Version Check] [INFO] [Forge] Starting version check at http://files.minecraftforge.net/maven/net/minecraftforge/forge/promotions_slim.json
+[17:28:42] [Client thread] [INFO] Holder lookups applied
+[17:28:42] [Client thread] [INFO] Injecting itemstacks
+[17:28:42] [Client thread] [INFO] Itemstack injection complete
+[17:28:42] [Client thread] [INFO] [tv.twitch.StandardCoreAPI:<init>:16]: If on Windows, make sure to provide all of the necessary dll's as specified in the twitchsdk README. Also, make sure to set the PATH environment variable to point to the directory containing the dll's.
+[17:28:42] [Client thread] [ERROR] Couldn't initialize twitch stream
+[17:28:42] [Sound Library Loader] [INFO] Starting up SoundSystem...
+[17:28:42] [Thread-7] [INFO] Initializing LWJGL OpenAL
+[17:28:42] [Thread-7] [INFO] (The LWJGL binding of OpenAL.  For more information, see http://www.lwjgl.org)
 ALSA lib confmisc.c:855:(parse_card) [error.core] cannot find card '0'
 ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_card_inum returned error: No such file or directory
 ALSA lib confmisc.c:422:(snd_func_concat) [error.core] error evaluating strings
@@ -112,35 +112,35 @@ ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_refer
 ALSA lib conf.c:5734:(snd_config_expand) [error.core] Evaluate error: No such file or directory
 ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) [error.pcm] Unknown PCM default
 AL lib: (EE) alsa_open_playback: Could not open playback device 'default': No such file or directory
-[17:24:09] [Thread-7] [ERROR] Error in class 'LibraryLWJGLOpenAL'
-[17:24:09] [Thread-7] [ERROR] Unable to initialize OpenAL.  Probable cause: OpenAL not supported.
-[17:24:09] [Thread-7] [WARN] ERROR MESSAGE:
-[17:24:09] [Thread-7] [INFO] Could not locate OpenAL library.
-[17:24:09] [Thread-7] [WARN] STACK TRACE:
-[17:24:09] [Thread-7] [INFO] org.lwjgl.openal.AL.create(AL.java:156)
-[17:24:09] [Thread-7] [INFO] org.lwjgl.openal.AL.create(AL.java:102)
-[17:24:09] [Thread-7] [INFO] org.lwjgl.openal.AL.create(AL.java:206)
-[17:24:09] [Thread-7] [INFO] paulscode.sound.libraries.LibraryLWJGLOpenAL.init(LibraryLWJGLOpenAL.java:164)
-[17:24:09] [Thread-7] [INFO] paulscode.sound.SoundSystem.CommandNewLibrary(SoundSystem.java:1576)
-[17:24:09] [Thread-7] [INFO] paulscode.sound.SoundSystem.CommandQueue(SoundSystem.java:2572)
-[17:24:09] [Thread-7] [INFO] paulscode.sound.CommandThread.run(CommandThread.java:121)
-[17:24:09] [Sound Library Loader] [WARN] ERROR MESSAGE:
-[17:24:09] [Sound Library Loader] [INFO] Could not locate OpenAL library.
-[17:24:09] [Sound Library Loader] [INFO] Starting up SoundSystem...
-[17:24:09] [Thread-9] [INFO] Switching to No Sound
-[17:24:09] [Thread-9] [INFO] (Silent Mode)
-[17:24:09] [Sound Library Loader] [INFO] Sound engine started
-[17:24:10] [Client thread] [INFO] Max texture size: 16384
-[17:24:10] [Client thread] [INFO] Created: 16x16 textures-atlas
-[17:24:12] [Client thread] [INFO] Injecting itemstacks
-[17:24:12] [Client thread] [INFO] Itemstack injection complete
-[17:24:12] [Client thread] [INFO] Forge Mod Loader has successfully loaded 4 mods
-[17:24:12] [Client thread] [INFO] Reloading ResourceManager: Default, FMLFileResourcePack:Forge Mod Loader, FMLFileResourcePack:Minecraft Forge, FMLFileResourcePack:Frost Client
-[17:24:12] [Client thread] [INFO] SoundSystem shutting down...
-[17:24:12] [Client thread] [WARN] Author: Paul Lamb, www.paulscode.com
-[17:24:12] [Sound Library Loader] [INFO] Starting up SoundSystem...
-[17:24:13] [Thread-12] [INFO] Initializing LWJGL OpenAL
-[17:24:13] [Thread-12] [INFO] (The LWJGL binding of OpenAL.  For more information, see http://www.lwjgl.org)
+[17:28:42] [Thread-7] [ERROR] Error in class 'LibraryLWJGLOpenAL'
+[17:28:42] [Thread-7] [ERROR] Unable to initialize OpenAL.  Probable cause: OpenAL not supported.
+[17:28:42] [Thread-7] [WARN] ERROR MESSAGE:
+[17:28:42] [Thread-7] [INFO] Could not locate OpenAL library.
+[17:28:42] [Thread-7] [WARN] STACK TRACE:
+[17:28:42] [Thread-7] [INFO] org.lwjgl.openal.AL.create(AL.java:156)
+[17:28:42] [Thread-7] [INFO] org.lwjgl.openal.AL.create(AL.java:102)
+[17:28:42] [Thread-7] [INFO] org.lwjgl.openal.AL.create(AL.java:206)
+[17:28:42] [Thread-7] [INFO] paulscode.sound.libraries.LibraryLWJGLOpenAL.init(LibraryLWJGLOpenAL.java:164)
+[17:28:42] [Thread-7] [INFO] paulscode.sound.SoundSystem.CommandNewLibrary(SoundSystem.java:1576)
+[17:28:42] [Thread-7] [INFO] paulscode.sound.SoundSystem.CommandQueue(SoundSystem.java:2572)
+[17:28:42] [Thread-7] [INFO] paulscode.sound.CommandThread.run(CommandThread.java:121)
+[17:28:43] [Sound Library Loader] [WARN] ERROR MESSAGE:
+[17:28:43] [Sound Library Loader] [INFO] Could not locate OpenAL library.
+[17:28:43] [Sound Library Loader] [INFO] Starting up SoundSystem...
+[17:28:43] [Thread-9] [INFO] Switching to No Sound
+[17:28:43] [Thread-9] [INFO] (Silent Mode)
+[17:28:43] [Sound Library Loader] [INFO] Sound engine started
+[17:28:43] [Client thread] [INFO] Max texture size: 16384
+[17:28:43] [Client thread] [INFO] Created: 16x16 textures-atlas
+[17:28:46] [Client thread] [INFO] Injecting itemstacks
+[17:28:46] [Client thread] [INFO] Itemstack injection complete
+[17:28:46] [Client thread] [INFO] Forge Mod Loader has successfully loaded 4 mods
+[17:28:46] [Client thread] [INFO] Reloading ResourceManager: Default, FMLFileResourcePack:Forge Mod Loader, FMLFileResourcePack:Minecraft Forge, FMLFileResourcePack:Frost Client
+[17:28:46] [Client thread] [INFO] SoundSystem shutting down...
+[17:28:47] [Client thread] [WARN] Author: Paul Lamb, www.paulscode.com
+[17:28:47] [Sound Library Loader] [INFO] Starting up SoundSystem...
+[17:28:47] [Thread-12] [INFO] Initializing LWJGL OpenAL
+[17:28:47] [Thread-12] [INFO] (The LWJGL binding of OpenAL.  For more information, see http://www.lwjgl.org)
 ALSA lib confmisc.c:855:(parse_card) [error.core] cannot find card '0'
 ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_card_inum returned error: No such file or directory
 ALSA lib confmisc.c:422:(snd_func_concat) [error.core] error evaluating strings
@@ -150,60 +150,58 @@ ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_refer
 ALSA lib conf.c:5734:(snd_config_expand) [error.core] Evaluate error: No such file or directory
 ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) [error.pcm] Unknown PCM default
 AL lib: (EE) alsa_open_playback: Could not open playback device 'default': No such file or directory
-[17:24:13] [Thread-12] [ERROR] Error in class 'LibraryLWJGLOpenAL'
-[17:24:13] [Thread-12] [ERROR] Unable to initialize OpenAL.  Probable cause: OpenAL not supported.
-[17:24:13] [Thread-12] [WARN] ERROR MESSAGE:
-[17:24:13] [Thread-12] [INFO] Could not locate OpenAL library.
-[17:24:13] [Thread-12] [WARN] STACK TRACE:
-[17:24:13] [Thread-12] [INFO] org.lwjgl.openal.AL.create(AL.java:156)
-[17:24:13] [Thread-12] [INFO] org.lwjgl.openal.AL.create(AL.java:102)
-[17:24:13] [Thread-12] [INFO] org.lwjgl.openal.AL.create(AL.java:206)
-[17:24:13] [Thread-12] [INFO] paulscode.sound.libraries.LibraryLWJGLOpenAL.init(LibraryLWJGLOpenAL.java:164)
-[17:24:13] [Thread-12] [INFO] paulscode.sound.SoundSystem.CommandNewLibrary(SoundSystem.java:1576)
-[17:24:13] [Thread-12] [INFO] paulscode.sound.SoundSystem.CommandQueue(SoundSystem.java:2572)
-[17:24:13] [Thread-12] [INFO] paulscode.sound.CommandThread.run(CommandThread.java:121)
-[17:24:13] [Sound Library Loader] [WARN] ERROR MESSAGE:
-[17:24:13] [Sound Library Loader] [INFO] Could not locate OpenAL library.
-[17:24:13] [Sound Library Loader] [INFO] Starting up SoundSystem...
-[17:24:13] [Client thread] [INFO] Max texture size: 16384
-[17:24:13] [Thread-14] [INFO] Switching to No Sound
-[17:24:13] [Thread-14] [INFO] (Silent Mode)
-[17:24:14] [Sound Library Loader] [INFO] Sound engine started
-[17:24:14] [Client thread] [INFO] Created: 512x512 textures-atlas
-[17:24:46] [Server thread] [INFO] Starting integrated minecraft server version 1.8.9
-[17:24:46] [Server thread] [INFO] Generating keypair
-[17:24:47] [Server thread] [INFO] Converting map!
-[17:24:47] [Server thread] [INFO] Scanning folders...
-[17:24:47] [Server thread] [INFO] Total conversion count is 0
-[17:24:47] [Server thread] [INFO] Injecting existing block and item data into this server instance
-[17:24:47] [Server thread] [INFO] Applying holder lookups
-[17:24:47] [Server thread] [INFO] Holder lookups applied
-[17:24:47] [Server thread] [INFO] Loading dimension 0 (New World) (net.minecraft.server.integrated.IntegratedServer@582e6a6e)
-[17:24:47] [Server thread] [INFO] Loading dimension 1 (New World) (net.minecraft.server.integrated.IntegratedServer@582e6a6e)
-[17:24:47] [Server thread] [INFO] Loading dimension -1 (New World) (net.minecraft.server.integrated.IntegratedServer@582e6a6e)
-[17:24:47] [Server thread] [INFO] Preparing start region for level 0
-[17:24:48] [Server thread] [INFO] Preparing spawn area: 8%
-[17:24:49] [Server thread] [INFO] Preparing spawn area: 23%
-[17:24:50] [Server thread] [INFO] Preparing spawn area: 38%
-[17:24:51] [Server thread] [INFO] Preparing spawn area: 58%
-[17:24:52] [Server thread] [INFO] Preparing spawn area: 79%
-[17:24:53] [Server thread] [INFO] Preparing spawn area: 98%
-[17:24:53] [Server thread] [INFO] Changing view distance to 6, from 10
-[17:24:54] [Netty Local Client IO #0] [INFO] Server protocol version 2
-[17:24:54] [Netty Server IO #1] [INFO] Client protocol version 2
-[17:24:54] [Netty Server IO #1] [INFO] Client attempting to join with 4 mods : frostclient@1.5.1 [1.8.9],FML@8.0.99.99,Forge@11.15.1.2318,mcp@9.19
-[17:24:54] [Netty Local Client IO #0] [INFO] [Netty Local Client IO #0] Client side modded connection established
-[17:24:54] [Server thread] [INFO] [Server thread] Server side modded connection established
-[17:24:54] [Server thread] [INFO] Frosty[local:E:7e6d5e58] logged in with entity id 280 at (182.5, 64.0, 200.5)
-[17:24:54] [Server thread] [INFO] Frosty joined the game
-[17:24:55] [Server thread] [INFO] Saving and pausing game...
-[17:24:55] [Server thread] [INFO] Saving chunks for level 'New World'/Overworld
-[17:24:58] [Server thread] [INFO] Saving chunks for level 'New World'/Nether
-[17:24:58] [Server thread] [INFO] Saving chunks for level 'New World'/The End
-[17:24:59] [Server thread] [WARN] Can't keep up! Did the system time change, or is the server overloaded? Running 4366ms behind, skipping 87 tick(s)
-[17:25:26] [Server thread] [INFO] Frosty has just earned the achievement [Taking Inventory]
-[17:25:26] [Client thread] [INFO] [CHAT] Frosty has just earned the achievement [Taking Inventory]
-[17:25:38] [Server thread] [INFO] Saving and pausing game...
-[17:25:38] [Server thread] [INFO] Saving chunks for level 'New World'/Overworld
-[17:25:38] [Server thread] [INFO] Saving chunks for level 'New World'/Nether
-[17:25:38] [Server thread] [INFO] Saving chunks for level 'New World'/The End
+[17:28:47] [Thread-12] [ERROR] Error in class 'LibraryLWJGLOpenAL'
+[17:28:47] [Thread-12] [ERROR] Unable to initialize OpenAL.  Probable cause: OpenAL not supported.
+[17:28:47] [Thread-12] [WARN] ERROR MESSAGE:
+[17:28:47] [Thread-12] [INFO] Could not locate OpenAL library.
+[17:28:47] [Thread-12] [WARN] STACK TRACE:
+[17:28:47] [Thread-12] [INFO] org.lwjgl.openal.AL.create(AL.java:156)
+[17:28:47] [Thread-12] [INFO] org.lwjgl.openal.AL.create(AL.java:102)
+[17:28:47] [Thread-12] [INFO] org.lwjgl.openal.AL.create(AL.java:206)
+[17:28:47] [Thread-12] [INFO] paulscode.sound.libraries.LibraryLWJGLOpenAL.init(LibraryLWJGLOpenAL.java:164)
+[17:28:47] [Thread-12] [INFO] paulscode.sound.SoundSystem.CommandNewLibrary(SoundSystem.java:1576)
+[17:28:47] [Thread-12] [INFO] paulscode.sound.SoundSystem.CommandQueue(SoundSystem.java:2572)
+[17:28:47] [Thread-12] [INFO] paulscode.sound.CommandThread.run(CommandThread.java:121)
+[17:28:47] [Sound Library Loader] [WARN] ERROR MESSAGE:
+[17:28:47] [Sound Library Loader] [INFO] Could not locate OpenAL library.
+[17:28:47] [Sound Library Loader] [INFO] Starting up SoundSystem...
+[17:28:47] [Client thread] [INFO] Max texture size: 16384
+[17:28:47] [Thread-14] [INFO] Switching to No Sound
+[17:28:47] [Thread-14] [INFO] (Silent Mode)
+[17:28:48] [Client thread] [INFO] Created: 512x512 textures-atlas
+[17:28:48] [Sound Library Loader] [INFO] Sound engine started
+[17:29:18] [Server thread] [INFO] Starting integrated minecraft server version 1.8.9
+[17:29:18] [Server thread] [INFO] Generating keypair
+[17:29:19] [Server thread] [INFO] Converting map!
+[17:29:19] [Server thread] [INFO] Scanning folders...
+[17:29:19] [Server thread] [INFO] Total conversion count is 0
+[17:29:19] [Server thread] [INFO] Injecting existing block and item data into this server instance
+[17:29:19] [Server thread] [INFO] Applying holder lookups
+[17:29:19] [Server thread] [INFO] Holder lookups applied
+[17:29:19] [Server thread] [INFO] Loading dimension 0 (New World) (net.minecraft.server.integrated.IntegratedServer@7bba04e)
+[17:29:19] [Server thread] [INFO] Loading dimension 1 (New World) (net.minecraft.server.integrated.IntegratedServer@7bba04e)
+[17:29:19] [Server thread] [INFO] Loading dimension -1 (New World) (net.minecraft.server.integrated.IntegratedServer@7bba04e)
+[17:29:19] [Server thread] [INFO] Preparing start region for level 0
+[17:29:20] [Server thread] [INFO] Preparing spawn area: 15%
+[17:29:21] [Server thread] [INFO] Preparing spawn area: 40%
+[17:29:22] [Server thread] [INFO] Preparing spawn area: 66%
+[17:29:23] [Server thread] [INFO] Preparing spawn area: 80%
+[17:29:24] [Server thread] [INFO] Changing view distance to 6, from 10
+[17:29:24] [Netty Local Client IO #0] [INFO] Server protocol version 2
+[17:29:24] [Netty Server IO #1] [INFO] Client protocol version 2
+[17:29:24] [Netty Server IO #1] [INFO] Client attempting to join with 4 mods : frostclient@1.5.1 [1.8.9],FML@8.0.99.99,Forge@11.15.1.2318,mcp@9.19
+[17:29:24] [Netty Local Client IO #0] [INFO] [Netty Local Client IO #0] Client side modded connection established
+[17:29:24] [Server thread] [INFO] [Server thread] Server side modded connection established
+[17:29:24] [Server thread] [INFO] Frosty[local:E:b3e0f25f] logged in with entity id 259 at (53.5, 69.0, 236.5)
+[17:29:24] [Server thread] [INFO] Frosty joined the game
+[17:29:25] [Server thread] [INFO] Saving and pausing game...
+[17:29:25] [Server thread] [INFO] Saving chunks for level 'New World'/Overworld
+[17:29:26] [Server thread] [INFO] Saving chunks for level 'New World'/Nether
+[17:29:26] [Server thread] [INFO] Saving chunks for level 'New World'/The End
+[17:29:28] [Server thread] [WARN] Can't keep up! Did the system time change, or is the server overloaded? Running 3000ms behind, skipping 60 tick(s)
+[17:29:56] [Server thread] [INFO] Frosty has just earned the achievement [Taking Inventory]
+[17:29:56] [Client thread] [INFO] [CHAT] Frosty has just earned the achievement [Taking Inventory]
+[17:30:08] [Server thread] [INFO] Saving and pausing game...
+[17:30:08] [Server thread] [INFO] Saving chunks for level 'New World'/Overworld
+[17:30:08] [Server thread] [INFO] Saving chunks for level 'New World'/Nether
+[17:30:08] [Server thread] [INFO] Saving chunks for level 'New World'/The End
