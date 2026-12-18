@@ -22,8 +22,8 @@ import java.io.IOException;
 
 public class ModMenu extends GuiScreen {
 
-    // Panel size (500x300) plus room for the clock and side buttons.
-    private static final float FIT_WIDTH = 520f;
+    // Panel (500x300) plus the sidebar left of it and room for the clock.
+    private static final float FIT_WIDTH = 610f;
     private static final float FIT_HEIGHT = 330f;
 
     private final Panel panel = new Panel();
