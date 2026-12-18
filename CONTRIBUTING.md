@@ -29,6 +29,16 @@ These keep FrostClient compatible with other Forge mods (see the [Mixin rules in
 - Settings are saved by name, so renaming a mod or setting resets it for existing users. Avoid renaming unless you have to.
 - Follow the existing code style, and keep each pull request focused on one change.
 
+## Releasing (maintainers)
+
+Releases are automatic:
+
+1. Bump `version` in `1.8.9/cloudclient/build.gradle` and `modVersion` in `Frost.java`.
+2. Add a `## X.Y.Z (1.8.9)` section at the top of [CHANGELOG.md](CHANGELOG.md).
+3. Merge into `develop`.
+
+The **Release FrostClient** workflow then builds the jar, tags `vX.Y.Z`, and publishes a GitHub Release with the jar attached and that changelog section as the notes. A version with a suffix, like `1.6.0-beta.1`, is published as a pre-release. To release an older commit, use **Actions → Release FrostClient → Run workflow** and enter the commit.
+
 ## License
 
 By contributing, you agree your contribution is licensed under the [GNU LGPL v3.0](LESSER.LICENSE), the same as the rest of the project.

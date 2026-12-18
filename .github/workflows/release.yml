@@ -1,51 +1,128 @@
 name: Release FrostClient
 
-# Publish a GitHub Release with a tag like v1.5.1 and this builds the 1.8.9 jar
-# from that tag and attaches it to the release.
+# Automatic releases. Every push to develop checks the 1.8.9 version in build.gradle;
+# if there's no GitHub Release for it yet, this builds the jar, tags vX.Y.Z and publishes
+# a release with that version's CHANGELOG.md section as the notes. To release, bump
+# `version` in 1.8.9/cloudclient/build.gradle and add a "## X.Y.Z" CHANGELOG section.
+# Versions with a suffix (1.6.0-beta.1) are published as pre-releases.
+#
+# "Run workflow" can also release an older commit (e.g. to backfill a past version).
 on:
-  release:
-    types: [published]
+  push:
+    branches: [develop]
+    paths:
+      - "1.8.9/cloudclient/build.gradle"
+      - "CHANGELOG.md"
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: "Commit, branch or tag to release (defaults to develop)"
+        required: false
+      prerelease:
+        description: "Mark as a pre-release (beta)"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
 
+concurrency:
+  group: release
+  cancel-in-progress: false
+
 jobs:
-  attach-jar:
+  release:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout tag
+      - name: Checkout
         uses: actions/checkout@v7
         with:
-          ref: ${{ github.event.release.tag_name }}
+          ref: ${{ inputs.ref || github.sha }}
+
+      - name: Read version
+        id: v
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(sed -n 's/^version = "\(.*\)"/\1/p' 1.8.9/cloudclient/build.gradle)
+          if [ -z "$version" ]; then echo "::error::Couldn't read version from build.gradle"; exit 1; fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "tag=v$version" >> "$GITHUB_OUTPUT"
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          if gh release view "v$version" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "Release v$version already exists, nothing to do."
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+          fi
 
       - name: Set up JDK 8
+        if: steps.v.outputs.exists == 'false'
         uses: actions/setup-java@v6
         with:
           java-version: "8"
           distribution: "temurin"
+          cache: gradle
+          cache-dependency-path: 1.8.9/cloudclient/*.gradle*
 
       - name: Build 1.8.9
+        if: steps.v.outputs.exists == 'false'
         working-directory: 1.8.9/cloudclient
         run: |
           chmod +x gradlew
-          ./gradlew build --no-daemon
+          for attempt in 1 2 3; do
+            ./gradlew build --no-daemon && exit 0
+            echo "::warning::Build attempt $attempt failed, retrying in 30s (Forge's maven often times out)"
+            sleep 30
+          done
+          exit 1
 
-      - name: Check jar version matches tag
-        id: jar
+      - name: Write release notes
+        if: steps.v.outputs.exists == 'false'
         env:
-          TAG: ${{ github.event.release.tag_name }}
+          VERSION: ${{ steps.v.outputs.version }}
         run: |
-          version="${TAG#v}"
-          jar="1.8.9/cloudclient/build/libs/frostclient-${version}.jar"
-          if [ ! -f "$jar" ]; then
-            echo "::error::Expected $jar but found: $(ls 1.8.9/cloudclient/build/libs)"
-            echo "::error::Bump 'version' in 1.8.9/cloudclient/build.gradle to ${version} before releasing."
-            exit 1
+          awk -v v="$VERSION" '
+            index($0, "## " v " ") == 1 || $0 == "## " v { found = 1; next }
+            /^## / { if (found) exit }
+            found
+          ' CHANGELOG.md > notes.md
+          if [ ! -s notes.md ]; then
+            echo "::warning::No '## $VERSION' section in CHANGELOG.md; using a default note."
+            echo "FrostClient $VERSION for Minecraft 1.8.9." > notes.md
           fi
-          echo "path=$jar" >> "$GITHUB_OUTPUT"
+          cat >> notes.md <<EOF
 
-      - name: Attach jar to release
+          ---
+          **Install:** requires Minecraft 1.8.9 with [Forge 11.15.1.2318](https://files.minecraftforge.net/net/minecraftforge/forge/index_1.8.9.html). Put \`frostclient-$VERSION.jar\` in your \`.minecraft/mods\` folder.
+
+          Also on [Modrinth](https://modrinth.com/mod/frost). Full history in [CHANGELOG.md](https://github.com/$GITHUB_REPOSITORY/blob/develop/CHANGELOG.md).
+          EOF
+          cat notes.md
+
+      - name: Publish release
+        if: steps.v.outputs.exists == 'false'
         env:
           GH_TOKEN: ${{ github.token }}
-          TAG: ${{ github.event.release.tag_name }}
-        run: gh release upload "$TAG" "${{ steps.jar.outputs.path }}" --clobber --repo "$GITHUB_REPOSITORY"
+          VERSION: ${{ steps.v.outputs.version }}
+          TAG: ${{ steps.v.outputs.tag }}
+          SHA: ${{ steps.v.outputs.sha }}
+          FORCE_PRERELEASE: ${{ inputs.prerelease }}
+          BACKFILL_REF: ${{ inputs.ref }}
+        run: |
+          jar="1.8.9/cloudclient/build/libs/frostclient-$VERSION.jar"
+          if [ ! -f "$jar" ]; then
+            echo "::error::Expected $jar but found: $(ls 1.8.9/cloudclient/build/libs)"
+            exit 1
+          fi
+          flags=""
+          case "$VERSION" in *-*) flags="--prerelease" ;; esac
+          [ "$FORCE_PRERELEASE" = "true" ] && flags="--prerelease"
+          # A manual run for an older commit is a backfill: don't steal "Latest" from newer releases.
+          [ -n "$BACKFILL_REF" ] && flags="$flags --latest=false"
+          gh release create "$TAG" "$jar" \
+            --repo "$GITHUB_REPOSITORY" \
+            --target "$SHA" \
+            --title "FrostClient $VERSION" \
+            --notes-file notes.md \
+            $flags
