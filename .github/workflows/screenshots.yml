@@ -43,6 +43,19 @@ jobs:
           mkdir -p "$MC/mods" shots
           cp $(ls 1.8.9/cloudclient/build/libs/frostclient-*.jar | grep -v sources) "$MC/mods/"
           printf 'guiScale:3\npauseOnLostFocus:false\nfullscreen:false\nrenderDistance:6\n' > "$MC/options.txt"
+          # Pre-enable a few HUD mods so the in-game shot shows the HUD (positions in scaled GUI units).
+          mkdir -p "$MC/frostclient"
+          cat > "$MC/frostclient/config.json" <<'JSON'
+          {"modConfigList":[
+            {"name":"FPS","toggled":true,"positions":[5,5],"size":1},
+            {"name":"CPS","toggled":true,"positions":[5,22],"size":1},
+            {"name":"Ping","toggled":true,"positions":[5,39],"size":1},
+            {"name":"Coordinates","toggled":true,"positions":[5,56],"size":1},
+            {"name":"Direction","toggled":true,"positions":[5,73],"size":1},
+            {"name":"ToggleSprint","toggled":true,"positions":[5,90],"size":1},
+            {"name":"Keystrokes","toggled":true,"positions":[355,5],"size":1}
+          ],"optionsConfigList":[],"darkMode":true,"snapping":true}
+          JSON
           portablemc --main-dir "$MC" start forge::1.8.9-11.15.1.2318-1.8.9 --dry
 
       - name: Launch and capture
@@ -66,10 +79,14 @@ jobs:
           click 876 594; shot 03-create-world      # Create New World
           click 399 666                            # Create New World (confirm)
           wait_for "joined the game" 120 || true
-          shot 04-ingame 30
+          sleep 30
+          # Hold keys briefly: the game polls key state, so an instant tap is missed.
+          press() { xdotool keydown "$1"; sleep 0.4; xdotool keyup "$1"; }
+          press e; sleep 2; press Escape            # clear the "Press E" tutorial hint
+          shot 04-ingame 8
 
-          xdotool key Shift_R; shot 05-hud-editor  # ModMenu keybind opens the HUD editor
-          click 639 372; shot 06-mod-menu          # centre button opens the mod menu
+          press Shift_R; shot 05-hud-editor         # ModMenu keybind opens the HUD editor
+          click 639 372; shot 06-mod-menu           # centre button opens the mod menu
 
       - name: Collect logs
         if: always()
