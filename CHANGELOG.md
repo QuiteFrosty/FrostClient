@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased (1.8.9)
+## 1.5.2 (1.8.9)
 
 ### Fixed
 - The title screen, HUD editor and mod menu now show the **Frost snowflake logo**. They still showed CloudClient's cloud.
