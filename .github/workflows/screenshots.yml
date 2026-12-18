@@ -21,6 +21,8 @@ jobs:
         with:
           java-version: "8"
           distribution: "temurin"
+          cache: gradle
+          cache-dependency-path: 1.8.9/cloudclient/*.gradle*
 
       - name: Install display tools
         run: |
@@ -41,21 +43,21 @@ jobs:
           mkdir -p "$MC/mods" shots
           cp $(ls 1.8.9/cloudclient/build/libs/frostclient-*.jar | grep -v sources) "$MC/mods/"
           printf 'guiScale:3\npauseOnLostFocus:false\nfullscreen:false\nrenderDistance:6\n' > "$MC/options.txt"
-          portablemc --main-dir "$MC" start forge::1.8.9-11.15.1.2318 --dry
+          portablemc --main-dir "$MC" start forge::1.8.9-11.15.1.2318-1.8.9 --dry
 
       - name: Launch and capture
         run: |
           export DISPLAY=:99
           Xvfb :99 -screen 0 1280x720x24 &
           sleep 3
-          portablemc --main-dir "$MC" start forge::1.8.9-11.15.1.2318 -u Frosty --resolution 1280x720 > shots/game.log 2>&1 &
+          portablemc --main-dir "$MC" start forge::1.8.9-11.15.1.2318-1.8.9 -u Frosty --resolution 1280x720 > shots/game.log 2>&1 &
 
           shot() { sleep "${2:-3}"; import -window root "shots/$1.png"; echo "captured $1"; }
           click() { xdotool mousemove "$1" "$2"; sleep 0.5; xdotool click 1; }
           wait_for() { for i in $(seq 1 "$2"); do grep -q "$1" shots/game.log && return 0; sleep 2; done; echo "timed out waiting for: $1"; return 1; }
 
           wait_for "Reloading ResourceManager: Default, FMLFileResourcePack" 150 || true
-          WID=$(xdotool search --sync --name "Frost" | head -1) || true
+          WID=$(timeout 60 xdotool search --sync --name "Frost" | head -1) || true
           [ -n "$WID" ] && xdotool windowfocus "$WID" || true
           shot 01-title 25
 
