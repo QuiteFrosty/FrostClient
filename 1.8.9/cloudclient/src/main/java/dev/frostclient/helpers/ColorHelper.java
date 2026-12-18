@@ -55,8 +55,8 @@ public class ColorHelper {
     public static Color getColorAtPixel(float x, float y) {
         FloatBuffer floatBuffer = BufferUtils.createFloatBuffer(3);
         GL11.glReadPixels(
-                (int) (x * ResolutionHelper.getFactor()),
-                (int) (Frost.INSTANCE.mc.displayHeight - y * ResolutionHelper.getFactor()),
+                (int) (x * ResolutionHelper.getPixelScale()),
+                (int) (Frost.INSTANCE.mc.displayHeight - y * ResolutionHelper.getPixelScale()),
                 1, 1, GL11.GL_RGB, GL11.GL_FLOAT, floatBuffer
         );
         float red = floatBuffer.get(0);
