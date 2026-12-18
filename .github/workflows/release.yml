@@ -1,0 +1,51 @@
+name: Release FrostClient
+
+# Publish a GitHub Release with a tag like v1.5.1 and this builds the 1.8.9 jar
+# from that tag and attaches it to the release.
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+
+jobs:
+  attach-jar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout tag
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.release.tag_name }}
+
+      - name: Set up JDK 8
+        uses: actions/setup-java@v4
+        with:
+          java-version: "8"
+          distribution: "temurin"
+
+      - name: Build 1.8.9
+        working-directory: 1.8.9/cloudclient
+        run: |
+          chmod +x gradlew
+          ./gradlew build --no-daemon
+
+      - name: Check jar version matches tag
+        id: jar
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          version="${TAG#v}"
+          jar="1.8.9/cloudclient/build/libs/frostclient-${version}.jar"
+          if [ ! -f "$jar" ]; then
+            echo "::error::Expected $jar but found: $(ls 1.8.9/cloudclient/build/libs)"
+            echo "::error::Bump 'version' in 1.8.9/cloudclient/build.gradle to ${version} before releasing."
+            exit 1
+          fi
+          echo "path=$jar" >> "$GITHUB_OUTPUT"
+
+      - name: Attach jar to release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.release.tag_name }}
+        run: gh release upload "$TAG" "${{ steps.jar.outputs.path }}" --clobber --repo "$GITHUB_REPOSITORY"

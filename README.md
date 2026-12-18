@@ -1,99 +1,101 @@
 <p align="center">
-  <img src="/screenshots/FrostLogoV2.png" alt="Logo" width="200" height="200">
+  <img src="screenshots/FrostLogoV2.png" alt="FrostClient logo" width="200" height="200">
 </p>
 
-# FrostClient
-FrostClient is a powerful, open-source Minecraft PvP client built for the Forge API, forked from [CloudClient](https://github.com/cloudclientdev/cloudclient). It's a zero-bloat, zero-telemetry alternative to closed-source clients like Lunar and Badlion — every line of the client is inspectable, forkable, and community-driven.
+<h1 align="center">FrostClient</h1>
 
-See [ROADMAP.md](ROADMAP.md) for the full project vision, module library, FPS optimization plans, and mod compatibility standards.
+<p align="center">
+  <b>A free, open-source Minecraft 1.8.9 PvP client: lightweight, no telemetry, and built as a Forge mod.</b>
+</p>
 
-## Version Status
-FrostClient currently targets three Minecraft versions, but they're at different stages of development:
+<p align="center">
+  <a href="https://modrinth.com/mod/frost"><img src="https://img.shields.io/modrinth/dt/frost?logo=modrinth&label=Modrinth%20downloads&color=00AF5C" alt="Modrinth downloads"></a>
+  <a href="https://modrinth.com/mod/frost"><img src="https://img.shields.io/modrinth/v/frost?logo=modrinth&label=latest" alt="Latest version"></a>
+  <a href="https://github.com/QuiteFrosty/FrostClient/actions/workflows/build.yml"><img src="https://github.com/QuiteFrosty/FrostClient/actions/workflows/build.yml/badge.svg" alt="Build status"></a>
+  <img src="https://img.shields.io/badge/Minecraft-1.8.9-62B47A" alt="Minecraft 1.8.9">
+  <img src="https://img.shields.io/badge/Forge-11.15.1.2318-E04E14" alt="Forge">
+  <a href="LESSER.LICENSE"><img src="https://img.shields.io/badge/license-LGPL--3.0-blue" alt="License: LGPL-3.0"></a>
+</p>
 
-| Version | Status | Notes |
-| --- | --- | --- |
-| **1.8.9** | Active — playable | Published on [Modrinth as "Frost"](https://modrinth.com/mod/frost). This is the version actively developed and maintained. |
-| **1.7.10** | Not yet ported | Still stock CloudClient source, not rebranded to FrostClient yet. |
-| **1.12.2** | Not yet ported | Still stock CloudClient source, not rebranded to FrostClient yet. |
-
-If you're looking to actually play FrostClient today, use the **1.8.9** build. The 1.7.10 and 1.12.2 folders are placeholders for future porting work (see [ROADMAP.md](ROADMAP.md)) and contributions to help port them are very welcome.
+FrostClient is an open-source **Minecraft PvP client for 1.8.9**, made for Hypixel, Bedwars, Skywars, Duels and other PvP servers. It runs as a normal **Forge mod**, so there's no separate launcher, no account, and no tracking. Drop the jar into your mods folder and play. It's a free, transparent alternative to closed-source clients like Lunar Client and Badlion. It started as a fork of [CloudClient](https://github.com/cloudclientdev/cloudclient).
 
 ## Download
-https://modrinth.com/mod/frost
+
+- **[Modrinth](https://modrinth.com/mod/frost)** (recommended)
+- **[GitHub Releases](https://github.com/QuiteFrosty/FrostClient/releases)**
+
+**Install:** install [Forge 1.8.9](https://files.minecraftforge.net/net/minecraftforge/forge/index_1.8.9.html), put `frostclient-<version>.jar` in your `.minecraft/mods` folder, and launch. In-game, press **Right Shift** (rebindable) or use the pause menu to open the mod menu. FrostClient also works with launchers like Prism and MultiMC.
+
+> ⚠️ Only download FrostClient from the links above. It's always free, and anything sold as "FrostClient premium" is not from this project.
 
 ## Features
-* **Dark, grid-based mod menu** — category tabs, live search, and per-module config panels.
-* **HUD Editor** — drag-and-drop layout editor with shareable Base64 config strings.
-* **PvP & Combat tools** — CPS counter, combo counter, reach display, hitboxes, and more.
-* **FPS optimizations** — particle culling, HUD render caching, and reduced GC pressure in render loops.
-* **Crash-safe Mixin architecture** — soft `@Inject` hooks and per-module kill-switches to stay compatible with other Forge mods.
+
+**PvP & HUD**
+Keystrokes · CPS counter · Reach display · Armor status · Potion status · FPS · Ping · Coordinates · Direction · Speed indicator · Server address · Time · Day counter · Scoreboard tweaks · Bossbar · Block info · Toggle Sprint · Toggle Sneak
+
+**Visuals**
+Custom crosshair · Motion blur · Fullbright · Zoom · Freelook · Snaplook · Hit color · NoHurtCam · Block overlay · Name tags · 1.7 animations · Particle multiplier · Time changer · Nick hider
+
+**Performance**
+**ParticleCulling** skips rendering particles you can't see, for higher FPS in big fights.
+
+**Quality of life**
+**AutoGG** says gg automatically when a Hypixel game ends · **Screenshot to clipboard** (F4) · Scroll tooltips · GUI tweaks
+
+**Client**
+Dark grid mod menu with search · drag-and-drop **HUD editor** with snapping · all settings saved locally in `.minecraft/frostclient/`
+
+See the [CHANGELOG](CHANGELOG.md) for what's new, and the [ROADMAP](ROADMAP.md) for what's planned.
 
 ## Screenshots
-### Title Screen
-![Title Screen](https://media.discordapp.net/attachments/1117324391869595680/1122617589688979496/image.png?width=1154&height=610)
 
 ### HUD Editor
-![HUD Editor](https://media.discordapp.net/attachments/1117324391869595680/1122617883822936106/image.png?width=1157&height=610)
+![FrostClient HUD editor](screenshots/HudEditor.png)
 
-### Mod Menu
-![Mod Menu](https://media.discordapp.net/attachments/1117324391869595680/1122618027217780827/image.png?width=1149&height=610)
+## Version status
 
-## Workspace Setup
-1. Clone or download the repository using Git or the ZIP download.
-2. Open the folder for your target version (`1.7.10/cloudclient`, `1.8.9/cloudclient`, or `1.12.2/cloudclient`) and copy the path.
-3. Open a command prompt or terminal and navigate to the copied path.
-```
-cd C:\User\Desktop\FrostClient-main\<version>\cloudclient
-```
-4. Setting up the workspace for your IDE:
-- IntelliJ IDEA
-```
-gradlew setupDecompWorkspace idea
-```
-- Eclipse
-```
-gradlew setupDecompWorkspace eclipse
-```
-5. Open the project with your preferred IDE (do not import it as a Gradle project).
-6. To enable Mixins in a development environment, add the following arguments to your program arguments.
-```
---tweakClass org.spongepowered.asm.launch.MixinTweaker --mixin mixins.cloudmc.json
-```
+| Minecraft | Status |
+| --- | --- |
+| **1.8.9** | ✅ Active and playable. This is the one to use. |
+| 1.7.10 | 🚧 Not ported yet (still stock CloudClient code) |
+| 1.12.2 | 🚧 Not ported yet (still stock CloudClient code) |
 
-## Building
-1. Open the `1.7.10/cloudclient`, `1.8.9/cloudclient`, or `1.12.2/cloudclient` folder and copy the path.
-2. Open a command prompt or terminal and navigate to the copied path.
+Help porting 1.7.10 and 1.12.2 is very welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Building from source
+
+You need **JDK 8**.
+
 ```
-cd C:\User\Desktop\FrostClient-main\<version>\cloudclient
-```
-3. Build the project.
-```
+cd 1.8.9/cloudclient
 gradlew build
 ```
-The new build will be located at
-```
-C:\User\Desktop\FrostClient-main\<version>\cloudclient\build\libs
-```
-4. Copy the `.jar` file to your mods folder and launch Forge with the corresponding Minecraft version.
 
-## Contributions
-Contributions are welcome! Feel free to fork this project, make changes, and submit a pull request to the `develop` branch. Porting the 1.7.10 and 1.12.2 versions to match the 1.8.9 FrostClient codebase is one of the biggest ways to help right now — see the [Version Status](#version-status) section above.
+The jar is written to `1.8.9/cloudclient/build/libs/`. Every push and pull request is also built automatically by [GitHub Actions](https://github.com/QuiteFrosty/FrostClient/actions/workflows/build.yml), so you can download a jar from any run's **Artifacts**.
+
+### Workspace setup
+
+1. Clone the repository and open `1.8.9/cloudclient` (or another version folder) in a terminal.
+2. Generate the IDE workspace:
+   - IntelliJ IDEA: `gradlew setupDecompWorkspace idea`
+   - Eclipse: `gradlew setupDecompWorkspace eclipse`
+3. Open the project in your IDE. Don't import it as a Gradle project.
+4. To run with Mixins in the dev environment, add these program arguments:
+   ```
+   --tweakClass org.spongepowered.asm.launch.MixinTweaker --mixin mixins.frostclient.json
+   ```
+
+## Contributing
+
+Bug reports, ideas and pull requests are all welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) to get started, and report security issues privately as described in [SECURITY.md](SECURITY.md).
 
 ## License
-This project is licensed under the GNU Lesser General Public License v3.0.
 
-Permissions:
-- Modification
-- Distribution
-- Private use
+FrostClient is licensed under the [GNU Lesser General Public License v3.0](LESSER.LICENSE).
 
-Conditions:
-- License and copyright notice
-- State changes
-- Disclose source
-- Same license
+It's a fork of [CloudClient](https://github.com/cloudclientdev/cloudclient) by DupliCAT and includes code from:
+- [superblaubeere27](https://github.com/superblaubeere27) (font renderer)
+- [LaVache-FR](https://github.com/LaVache-FR) (AnimationUtil)
+- [Moulberry](https://github.com/Moulberry) (motion blur)
 
-This project is a fork of [CloudClient](https://github.com/cloudclientdev/cloudclient) and includes code from:
-- superblaubeere27 (Font Renderer) [GitHub](https://github.com/superblaubeere27)
-- LaVache-FR (AnimationUtil) [GitHub](https://github.com/LaVache-FR)
-- Moulberry (MotionBlur) [GitHub](https://github.com/Moulberry)
+<sub>Keywords: Minecraft PvP client, 1.8.9 client, Forge mod, Hypixel client, Bedwars, Skywars, Lunar Client alternative, Badlion alternative, open-source Minecraft client, FPS boost, keystrokes, CPS counter.</sub>

@@ -1,0 +1,25 @@
+name: Feature request
+description: Suggest a new mod, HUD element, or improvement
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Check [ROADMAP.md](https://github.com/QuiteFrosty/FrostClient/blob/develop/ROADMAP.md) first, since it might already be planned.
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like?
+      description: Describe the feature and how you'd use it.
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why is it useful?
+      description: Which game modes or servers it helps with (e.g. Hypixel Bedwars), or what problem it solves.
+  - type: textarea
+    id: example
+    attributes:
+      label: Examples
+      description: Screenshots or links to how another client does it, if any.
