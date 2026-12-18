@@ -1,0 +1,80 @@
+name: Screenshots (temporary)
+
+# Temporary: launches the real client on a virtual display and captures screenshots.
+on:
+  push:
+    branches: [claude/frostclient-minecraft-pvp-yefrh2]
+    paths: [".github/workflows/screenshots.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  screenshots:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          java-version: "8"
+          distribution: "temurin"
+
+      - name: Install display tools
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q xvfb xdotool imagemagick x11-xserver-utils libgl1-mesa-dri
+          pip install -q portablemc
+
+      - name: Build 1.8.9
+        working-directory: 1.8.9/cloudclient
+        run: |
+          chmod +x gradlew
+          ./gradlew build --no-daemon -q
+
+      - name: Install Forge and the mod
+        run: |
+          MC="$RUNNER_TEMP/mc"
+          echo "MC=$MC" >> "$GITHUB_ENV"
+          mkdir -p "$MC/mods" shots
+          cp $(ls 1.8.9/cloudclient/build/libs/frostclient-*.jar | grep -v sources) "$MC/mods/"
+          printf 'guiScale:3\npauseOnLostFocus:false\nfullscreen:false\nrenderDistance:6\n' > "$MC/options.txt"
+          portablemc --main-dir "$MC" start forge::1.8.9-11.15.1.2318 --dry
+
+      - name: Launch and capture
+        run: |
+          export DISPLAY=:99
+          Xvfb :99 -screen 0 1280x720x24 &
+          sleep 3
+          portablemc --main-dir "$MC" start forge::1.8.9-11.15.1.2318 -u Frosty --resolution 1280x720 > shots/game.log 2>&1 &
+
+          shot() { sleep "${2:-3}"; import -window root "shots/$1.png"; echo "captured $1"; }
+          click() { xdotool mousemove "$1" "$2"; sleep 0.5; xdotool click 1; }
+          wait_for() { for i in $(seq 1 "$2"); do grep -q "$1" shots/game.log && return 0; sleep 2; done; echo "timed out waiting for: $1"; return 1; }
+
+          wait_for "Reloading ResourceManager: Default, FMLFileResourcePack" 150 || true
+          WID=$(xdotool search --sync --name "Frost" | head -1) || true
+          [ -n "$WID" ] && xdotool windowfocus "$WID" || true
+          shot 01-title 25
+
+          # GUI scale 3 -> 426x240 scaled units; pixel = scaled * 3
+          click 639 390; shot 02-select-world      # Singleplayer
+          click 876 594; shot 03-create-world      # Create New World
+          click 399 666                            # Create New World (confirm)
+          wait_for "joined the game" 120 || true
+          shot 04-ingame 30
+
+          xdotool key Shift_R; shot 05-hud-editor  # ModMenu keybind opens the HUD editor
+          click 639 372; shot 06-mod-menu          # centre button opens the mod menu
+
+      - name: Collect logs
+        if: always()
+        run: cp "$MC/logs/latest.log" shots/ 2>/dev/null || true
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: screenshots
+          path: shots/
