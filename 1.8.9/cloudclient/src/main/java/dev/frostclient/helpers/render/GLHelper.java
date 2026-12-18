@@ -5,6 +5,7 @@
 
 package dev.frostclient.helpers.render;
 
+import dev.frostclient.Frost;
 import dev.frostclient.helpers.ResolutionHelper;
 import org.lwjgl.opengl.GL11;
 
@@ -22,12 +23,13 @@ public class GLHelper {
      */
 
     public static void startScissor(int x, int y, int width, int height) {
+        float scale = ResolutionHelper.getPixelScale();
         GL11.glEnable(GL_SCISSOR_TEST);
         GL11.glScissor(
-                x * ResolutionHelper.getFactor(),
-                (ResolutionHelper.getHeight() - y) * ResolutionHelper.getFactor() - height * ResolutionHelper.getFactor(),
-                width * ResolutionHelper.getFactor(),
-                height * ResolutionHelper.getFactor()
+                (int) (x * scale),
+                (int) (Frost.INSTANCE.mc.displayHeight - (y + height) * scale),
+                (int) (width * scale),
+                (int) (height * scale)
         );
     }
 
